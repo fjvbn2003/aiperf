@@ -1128,9 +1128,11 @@ class CLIConfig(BaseConfig):
             "number of unique conversations to generate for synthetic and custom random_pool datasets, "
             "and limits file-backed Weka source selection to that many eligible traces. "
             "An explicit --num-dataset-entries overrides this dataset-size fallback. "
-            "When neither --num-conversations nor --num-dataset-entries is explicitly set, "
-            "an explicit --request-count instead sizes generated pools and limits file-backed "
-            "Weka sources, overriding the displayed dataset-entry default. "
+            "For CLI-created datasets, when neither --num-conversations nor --num-dataset-entries "
+            "is explicitly set, an explicit --request-count instead sizes generated pools and "
+            "limits file-backed Weka sources, overriding the displayed dataset-entry default. "
+            "With --config, --request-count preserves the configured dataset entries or their "
+            "default; explicit --num-conversations or --num-dataset-entries can override them. "
             "Generated conversations are reused until benchmarking is complete. "
             "Pass a comma-separated list (e.g. `--num-conversations 50,100,200`) to sweep over "
             "session-bounded run lengths; the converter promotes the list to a sweep on "
@@ -1157,10 +1159,13 @@ class CLIConfig(BaseConfig):
             "Higher values provide more diversity. For random_pool files, sizes generated conversations without limiting pool rows. "
             "Does not cap source records in single_turn, multi_turn, raw_payload, or most trace files. For weka_trace files, selects only the first eligible traces up to this limit; "
             "use --num-conversations to limit conversations issued from ordinary files. "
-            "Only explicitly set options participate in dataset sizing, in this order: "
-            "--num-dataset-entries, --num-conversations, --request-count. "
+            "For CLI-created datasets, only explicitly set options participate in dataset sizing, "
+            "in this order: --num-dataset-entries, --num-conversations, --request-count. "
             "If none is explicit, generated pools default to 100; file-backed Weka traces "
-            "have no entry-count cap, despite this option's displayed default.",
+            "have no entry-count cap, despite this option's displayed default. "
+            "With --config, explicit --num-dataset-entries or --num-conversations overrides "
+            "the configured dataset entries, in that order; --request-count preserves the "
+            "configured value or its default.",
         ),
         CLIParameter(
             name=(
